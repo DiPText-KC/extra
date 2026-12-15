@@ -41,7 +41,7 @@ button,select,input{font:inherit;color:inherit}
 header{background:var(--lapis);color:#fff}
 header .wrap{display:flex;gap:16px 40px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:20px}
 h1{font:400 34px/1.1 var(--serif);margin:0}
-header p{margin:6px 0 0;color:#dbe3fb}
+header p{margin:6px 0 0;color:#dbe3fb}header a{color:#fff;font-weight:600;text-underline-offset:3px}
 #run{background:var(--gold);color:#161b2b;border:0;border-radius:4px;font-weight:650;font-size:18px;padding:13px 24px;cursor:pointer;min-height:48px}
 #run:hover{background:#ffd75f}#run:disabled{opacity:.7;cursor:default}
 .bar{background:var(--deep);color:#fff}
@@ -87,7 +87,7 @@ ul{list-style:none;margin:10px 0 0;padding:0}
 details{margin-top:12px}summary{cursor:pointer;padding:8px 0;min-height:40px;color:var(--lapis);font-weight:600}
 label{display:block;margin:8px 0}input[type=file]{display:block;max-width:100%;font-size:14px;margin-top:3px}
 #err{color:var(--human);margin:8px 0 0}
-footer.wrap{font-size:14px;color:var(--soft);padding-block:22px 34px}footer p{margin:0 0 6px;max-width:105ch}a{color:var(--lapis)}#ai{color:var(--ink);font-size:15px;margin-bottom:14px}
+footer.wrap{font-size:14px;color:var(--soft);padding-block:22px 34px}footer p{margin:0 0 6px;max-width:105ch}footer a{color:var(--lapis)}#ai{color:var(--ink);font-size:15px;margin-bottom:14px}
 @media(max-width:900px){main.wrap,.low .wrap{grid-template-columns:minmax(0,1fr)}.wrap{padding-inline:16px}#text,pre{max-height:none}h1{font-size:28px}#run{width:100%}.bar select{order:-1;flex-basis:100%}.bar button{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -135,7 +135,7 @@ footer.wrap{font-size:14px;color:var(--soft);padding-block:22px 34px}footer p{ma
 </div></section>
 <footer class="wrap">
   <p id="ai"><strong>Made with AI.</strong> This page and its stylesheet were written by GlauCo, an AI agent based on Claude (Opus 5.5) by Anthropic, at the request and under the direction of Federico Boschetti (CNR-ILC, DiPText-KC). The annotations are the work of human scholars: the AI did not write or correct them. The stylesheet follows fixed rules and uses no AI when it runs. The TEI encoding is a proposal and the HUMAN project team has not reviewed it. The citations listed for the scholar to decide were found automatically, and they are not necessarily errors.</p>
-  <p>Data: DiAET, Digitally Annotated Ecological Texts (v1.0), <a href="http://hdl.handle.net/20.500.11752/OPEN-2163">hdl.handle.net/20.500.11752/OPEN-2163</a>, project HUMAN (PRIN PNRR 2022, P2022KXBPJ), principal investigator Paola Francesca Moretti. Annotation of the <cite>Alethia</cite>: Alessia Prontera. Grammar of the annotation language: Federico Boschetti. Base text: Musisque Deoque. Data license: <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  <p>Data: DiAET, Digitally Annotated Ecological Texts (v1.0), <a href="http://hdl.handle.net/20.500.11752/OPEN-2163">hdl.handle.net/20.500.11752/OPEN-2163</a>, project <a href="https://sites.unimi.it/human/" target="_blank" rel="noopener">HUMAN</a> (PRIN PNRR 2022, P2022KXBPJ), principal investigator Paola Francesca Moretti. Annotation of the <cite>Alethia</cite>: Alessia Prontera. Grammar of the annotation language: Federico Boschetti. Base text: Musisque Deoque. Data license: <a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
   <p>The TEI file is a demonstration, not a new release of the dataset. For the <cite>Alethia</cite>, the same output was validated separately against the TEI P5 schema (tei_all).</p>
   <p>The conversion runs in this page, also without a network connection. Page and stylesheet: MIT License. XSLT engine: xslt-polyfill, BSD 3-Clause.</p>
 </footer>
@@ -222,7 +222,7 @@ footer.wrap{font-size:14px;color:var(--soft);padding-block:22px 34px}footer p{ma
             <principal>Paola Francesca Moretti</principal>
             <respStmt>
               <resp>project team (text annotation, peer review and supervision: see the header of the source file)</resp>
-              <orgName>HUMAN, PRIN PNRR 2022, P2022KXBPJ</orgName>
+              <orgName ref="https://sites.unimi.it/human/">HUMAN, PRIN PNRR 2022, P2022KXBPJ</orgName>
             </respStmt>
             <respStmt>
               <resp>stylesheet for the conversion to TEI, written under the direction of Federico Boschetti</resp>
@@ -20122,7 +20122,7 @@ function load(){
   byId=new Map(verses.map((v,i)=>[xid(v),i]));
   if(!byId.has(divs[0].getAttribute('n').split('_')[0]))throw new Error('The two files do not belong to the same work.');
   const one=t=>norm((els(dB,T,t)[0]||{}).textContent||'');
-  $('#work').textContent=files.dsl?'Marius Victorius, Alethia. Data from the HUMAN project (DiAET v1.0)':one('persName')+', '+one('title')+'. Data from your files';
+  $('#work').innerHTML=files.dsl?'Marius Victorius, <cite>Alethia</cite>. Data from the project <a href="https://sites.unimi.it/human/" target="_blank" rel="noopener">HUMAN: HUMAns in Nature</a> (DiAET v1.0)':esc(one('persName')+', '+one('title')+'. Data from your files');
   $('#pick').innerHTML=divs.map((d,i)=>`<option value="${i}">${esc(norm(els(d,E,'summary')[0]?.textContent||'').replace(/^= ?/,'').replace(/ ([.,)])/g,'$1').replace(/\( /g,'(').replace(/(\d\.) (?=\d)/g,'$1')||d.getAttribute('n'))}</option>`).join('');
   document.querySelector('[data-f=parsed] small').textContent=files.parsed.name;
   document.querySelector('[data-f=base] small').textContent=files.base.name;
